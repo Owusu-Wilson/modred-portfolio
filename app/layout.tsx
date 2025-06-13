@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk , Figtree } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
@@ -11,10 +11,14 @@ const grotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-grotesk",
 });
+const figtree = Figtree({
+  subsets: ["latin"],
+  variable: "--font-figtree",
+});
 
 export const metadata: Metadata = {
-  title: "Virtual USB",
-  description: "Plug anytime on any platform | Get a budget friendly virtual USB.",
+  title: "Owusu Wilson",
+  description: "I build beautiful data web apps",
 };
 
 export default function RootLayout({

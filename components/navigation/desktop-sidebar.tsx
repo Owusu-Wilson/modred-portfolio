@@ -1,31 +1,31 @@
 'use client';
-
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { LayoutDashboard, Briefcase, User, Sparkles, Mail } from "lucide-react";
+import { Home, Grid3X3, User, Sparkles, Mail } from "lucide-react";
 import { useMediaQuery } from "@/hooks/use-media-query";
+import { portfolio } from "@/data/portfolio";
+import { Separator } from "../ui/separator";
+import { ThemeSwitcher } from "../theme-switcher";
 
 export default function DesktopNav() {
-  const isDesktop = useMediaQuery("(min-width: 1024px)"); // lg breakpoint
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   
-  // Don't render on mobile/tablet
   if (!isDesktop) {
     return null;
   }
 
   return (
-    <div className="fixed left-0 top-0 h-screen w-64 border-r bg-background p-6">
+    <div className="fixed left-0 top-0 h-screen w-64 bg-gray-900 text-white p-8">
       {/* Profile Section */}
-      <div className="mb-10">
-        <h1 className="text-2xl font-bold">Owusu Wilson</h1>
-        <p className="text-muted-foreground">Frontend Developer</p>
+      <div className="mb-16">
+        <h1 className="text-xl font-bold text-white mb-1">{portfolio.fullname}</h1>
+        <p className="text-gray-500 text-sm font-light">{portfolio.title}</p>
       </div>
       
       {/* Navigation */}
-      <nav className="space-y-1">
-        <NavItem icon={<LayoutDashboard size={18} />} active>
+      <nav className="space-y-8">
+        <NavItem icon={<Home size={18} />} active>
           Home
         </NavItem>
-        <NavItem icon={<Briefcase size={18} />}>
+        <NavItem icon={<Grid3X3 size={18} />} badge="6">
           Works
         </NavItem>
         <NavItem icon={<User size={18} />}>
@@ -38,52 +38,39 @@ export default function DesktopNav() {
           Contact me
         </NavItem>
       </nav>
-      
-      {/* Divider */}
-      <div className="my-6 border-t" />
-      
-      {/* Recent Projects */}
-      <div className="space-y-4">
-        <h3 className="text-sm font-medium text-muted-foreground">Recent</h3>
-        <ProjectItem title="Modred" description="Saas website" />
-        <ProjectItem title="Modred" description="Saas website" />
-        <ProjectItem title="Jorgemund" />
-        <ThemeSwitcher/>
-      </div>
+
+     <div className="mt-16">
+       <Separator/>
+      <ThemeSwitcher/>
+     </div>
     </div>
   );
 }
 
-function NavItem({ children, icon, active = false }: { 
+function NavItem({ children, icon, active = false, badge }: { 
   children: React.ReactNode;
   icon: React.ReactNode;
   active?: boolean;
+  badge?: string;
 }) {
   return (
     <a
       href="#"
-      className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+      className={`flex items-center gap-3 text-sm transition-colors ${
         active
-          ? "bg-accent text-accent-foreground"
-          : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+          ? "text-white"
+          : "text-gray-500 hover:text-gray-300"
       }`}
     >
       {icon}
-      {children}
+      <span className="flex items-center gap-2">
+        {children}
+        {badge && (
+          <span className="text-white text-xs px-1.5 py-0.5 rounded-full min-w-[18px] h-[18px] flex items-center justify-center">
+            {badge}
+          </span>
+        )}
+      </span>
     </a>
-  );
-}
-
-function ProjectItem({ title, description }: { 
-  title: string;
-  description?: string;
-}) {
-  return (
-    <div className="group cursor-pointer rounded-md p-3 transition-colors hover:bg-accent">
-      <p className="font-medium">{title}</p>
-      {description && (
-        <p className="text-sm text-muted-foreground">{description}</p>
-      )}
-    </div>
   );
 }
