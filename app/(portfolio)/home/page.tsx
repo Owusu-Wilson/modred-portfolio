@@ -39,7 +39,7 @@ export default function HomePage() {
 
           <div className="lg:row-span-2 lg:col-span-2 grid-rows-2 grid grid-cols-1 lg:grid-cols-3 gap-6 ">
             {/* Modred - Desert */}
-            <div className="rounded-2xl relative overflow-hidden shadow-lg bg-black">
+            <div className=" rounded-2xl relative overflow-hidden shadow-lg bg-black">
               <img
                 src="https://framerusercontent.com/images/ngvms7iRXKJzfmObG8Zv7qIM.jpg?scale-down-to=512"
                 alt="Modred"

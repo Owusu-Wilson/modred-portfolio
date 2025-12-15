@@ -1,5 +1,6 @@
-export default function LandingPage() {
-  return (
-    <div>Landing Page</div>
-  )
+// app/page.tsx
+import { redirect } from 'next/navigation';
+
+export default function Page() {
+  redirect('/home');
 }

@@ -25,7 +25,7 @@ export default function DesktopNav() {
         <NavItem icon={<Home size={18} />} active>
           Home
         </NavItem>
-        <NavItem icon={<Grid3X3 size={18} />} badge="6">
+        <NavItem icon={<Grid3X3 size={18} />} badge="6" href="/works">
           Works
         </NavItem>
         <NavItem icon={<User size={18} />}>
@@ -47,15 +47,16 @@ export default function DesktopNav() {
   );
 }
 
-function NavItem({ children, icon, active = false, badge }: { 
+function NavItem({ children, icon, active = false, badge, href="#" }: { 
   children: React.ReactNode;
   icon: React.ReactNode;
   active?: boolean;
   badge?: string;
+  href?: string;
 }) {
   return (
     <a
-      href="#"
+      href={href}
       className={`flex items-center gap-3 text-sm transition-colors ${
         active
           ? "text-white"
